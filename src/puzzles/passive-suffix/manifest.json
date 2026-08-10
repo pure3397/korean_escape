@@ -1,0 +1,41 @@
+{
+  "id": "passive-suffix",
+  "title": "접미사 대조표 — 잡힌 것과 잡은 것",
+  "act": 1,
+  "concept": "피동 표현의 형성 — 접미사",
+  "curriculum": {
+    "과목": "국어",
+    "단원": "피동 표현과 인용 표현",
+    "성취기준": "[9국04-05] 피동 표현과 인용 표현의 의도와 효과를 분석하고 상황에 맞게 활용한다"
+  },
+  "narrative": {
+    "intro": "story.md#vr-suffix-intro",
+    "clear": "story.md#vr-suffix-clear",
+    "extra": {
+      "wrong": "story.md#vr-suffix-wrong"
+    },
+    "notes": []
+  },
+  "trigger": {
+    "map": "verdict-room",
+    "objectId": "suffix-board"
+  },
+  "reward": {
+    "event": "code:suffix-solved",
+    "itemId": "clue-suffix"
+  },
+  "testIds": {
+    "root": "puzzle-suffix",
+    "solveCheck": "suffix-complete"
+  },
+  "principle": [
+    "피동 접미사 '-이-, -히-, -리-, -기-'는 동사마다 정해진 하나와만 결합한다 — 임의로 바꿔 쓸 수 없다.",
+    "이미 피동 접미사가 붙은 동사에 '-아/-어지다'를 또 붙이면 이중 피동이다 — '잡히다'에 '-어지다'를 더한 '잡혀지다'가 그 예다.",
+    "'-되다'로 만드는 피동도 있다(예: 사육하다→사육되다) — 접미사·'-어지다'·'-되다' 세 가지가 피동을 만드는 전부다."
+  ],
+  "hints": [
+    "접미사는 아무거나 붙는 게 아니다 — 동사마다 정해진 접미사가 있다.",
+    "'-지다'가 두 번 겹친 것처럼 보이는 카드는 전부 함정이다.",
+    "잡다-잡히다, 팔다-팔리다, 꺾다-꺾이다, 찢다-찢기다까지는 확정 — 나머지 넷을 마저 맞혀라."
+  ]
+}

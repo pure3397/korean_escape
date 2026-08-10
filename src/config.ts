@@ -5,35 +5,36 @@
  */
 
 /** 타이틀 화면 — 작은 시리즈명 + 큰 한글 부제 */
-export const TITLE_SUB = "Quantum Escape II";
-export const TITLE_MAIN = "두 번째 궤도";
+export const TITLE_SUB = "Fact or Fake";
+export const TITLE_MAIN = "가짜뉴스 판독실";
 
 /** 시작 버튼 (저장된 진행이 있으면 '처음부터'가 대신 나온다) */
-export const START_LABEL = "관측 시작";
+export const START_LABEL = "판독 시작";
 
 /** 캐릭터 선택 화면 안내문 */
-export const CHAR_SELECT_LABEL = "관측 대상을 선택하라";
+export const CHAR_SELECT_LABEL = "판독관을 선택하라";
 
-/** 타이틀 하단 제작자 표기 */
-export const CREDIT = "made by 청학고 도쌤";
+/** 타이틀 하단 제작자 표기 — TODO: 실제 제작자/학교명으로 교체 */
+export const CREDIT = "made by 국어 판독실 제작팀";
 
-/** 문의하기 — 메일 폴백 주소와 분류. 두 번째 항목이 교과 질문 자리다. */
+/** 문의하기 — 메일 폴백 주소와 분류. 두 번째 항목이 교과 질문 자리다.
+ *  TODO: CONTACT_EMAIL을 실제 문의 이메일로 교체할 것. */
 export const CONTACT_EMAIL = "dossamlab@gmail.com";
 export const CONTACT_CATEGORIES = [
   "새로운 방 아이디어 제안",
   "버그 제보",
-  "물리 개념 질문",
+  "국어 개념 질문",
   "기타 의견",
 ] as const;
 
 /** 엔딩 화면 */
 export const ENDING_SUB = TITLE_SUB;
-export const ENDING_MAIN = "구역 개방 — 탈출";
-export const ENDING_NOTES_COMPLETE = "모든 연구노트를 읽었다. 이 연구소에 남은 비밀은 없다.";
-export const ENDING_NOTES_INCOMPLETE = "…연구소 어딘가, 아직 읽지 않은 노트들이 남아 있다.";
+export const ENDING_MAIN = "판독 완료 — 진실 공개";
+export const ENDING_NOTES_COMPLETE = "모든 조사 기록을 읽었다. 이 사건에 남은 의문은 없다.";
+export const ENDING_NOTES_INCOMPLETE = "…아직 확인하지 않은 조사 기록이 남아 있다.";
 
 /**
  * localStorage 저장 키. **다른 게임과 반드시 다르게 둘 것** —
  * 같은 키를 쓰면 브라우저에 남은 남의 진행 상황을 읽어 이상하게 재개된다.
  */
-export const SAVE_KEY = "quantum-escape:act2:progress:v1";
+export const SAVE_KEY = "gukeo-escape:verdict-room:progress:v1";

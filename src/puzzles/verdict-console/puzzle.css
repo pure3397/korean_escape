@@ -1,0 +1,89 @@
+/* 최종 콘솔 — 진위 판별기 */
+.vc-root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.vc-sign {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--color-hologram);
+}
+
+.vc-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.vc-card {
+  border: var(--stroke-outline) solid var(--color-line);
+  border-radius: var(--corner-radius);
+  background: color-mix(in srgb, var(--color-bg-deep) 60%, transparent);
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.vc-card.locked {
+  border-color: var(--color-success);
+  background: color-mix(in srgb, var(--color-success) 12%, transparent);
+}
+
+.vc-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+.vc-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-self: flex-end;
+}
+
+.vc-btn {
+  border: var(--stroke-outline) solid var(--color-line);
+  border-radius: var(--corner-radius);
+  background: color-mix(in srgb, var(--color-hologram) 8%, transparent);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.88rem;
+  padding: 0.35rem 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.12s, box-shadow 0.12s, opacity 0.2s;
+}
+
+.vc-btn:disabled {
+  cursor: default;
+}
+
+.vc-btn.chosen {
+  border-color: var(--color-success);
+  background: color-mix(in srgb, var(--color-success) 20%, transparent);
+  opacity: 0.85;
+}
+
+.vc-btn.wrong {
+  animation: vc-shake 0.35s ease-in-out;
+  border-color: var(--color-danger);
+}
+
+@keyframes vc-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.vc-done {
+  border: var(--stroke-outline) solid var(--color-success);
+  border-radius: var(--corner-radius);
+  background: color-mix(in srgb, var(--color-success) 14%, transparent);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  padding: 0.5rem 0.7rem;
+  text-align: center;
+}

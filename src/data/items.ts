@@ -16,12 +16,35 @@ export interface ItemDef {
   anchor: string;
 }
 
+// P2~P4가 각각 증표(clue-*)를 낼 때 여기 계속 등록한다
+// (docs/puzzles/room1-overview.md "정보 공개 배정표" 참조).
 export const ITEMS: Record<string, ItemDef> = {
-  // P2(벽 노크)가 벽감에서 내주는 릴 테이프 — 최종 콘솔의 아이템 게이트 열쇠
-  "reel-tape": {
-    id: "reel-tape",
-    name: "릴 테이프",
-    emoji: "📼",
-    anchor: "#item-reel-tape",
+  // P1(피동 접미사 짝맞추기)이 내주는 증표 — 최종 콘솔의 아이템 게이트 열쇠 중 하나
+  "clue-suffix": {
+    id: "clue-suffix",
+    name: "이중피동 판별법",
+    emoji: "🧩",
+    anchor: "#item-clue-suffix",
+  },
+  // P2(이중 피동 사냥)가 내주는 증표
+  "clue-double": {
+    id: "clue-double",
+    name: "피동 남용 사례",
+    emoji: "📋",
+    anchor: "#item-clue-double",
+  },
+  // P3(피동 의도 매칭)가 내주는 증표
+  "clue-intent": {
+    id: "clue-intent",
+    name: "책임회피 판별 기준",
+    emoji: "🔍",
+    anchor: "#item-clue-intent",
+  },
+  // P4(원문 대조표)가 내주는 증표 — 최종 콘솔의 마지막 아이템 게이트 열쇠
+  "clue-quote": {
+    id: "clue-quote",
+    name: "인용 왜곡 신호",
+    emoji: "🗞️",
+    anchor: "#item-clue-quote",
   },
 };

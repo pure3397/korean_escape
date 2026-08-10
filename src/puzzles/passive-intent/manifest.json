@@ -1,0 +1,42 @@
+{
+  "id": "passive-intent",
+  "title": "의도 분류표 — 왜 굳이 피동으로 썼을까",
+  "act": 1,
+  "concept": "피동 표현의 사용 의도와 효과",
+  "curriculum": {
+    "과목": "국어",
+    "단원": "피동 표현과 인용 표현",
+    "성취기준": "[9국04-05] 피동 표현과 인용 표현의 의도와 효과를 분석하고 상황에 맞게 활용한다"
+  },
+  "narrative": {
+    "intro": "story.md#vr-intent-intro",
+    "clear": "story.md#vr-intent-clear",
+    "extra": {
+      "wrong": "story.md#vr-intent-wrong",
+      "wrongDecoy": "story.md#vr-intent-wrong-decoy"
+    },
+    "notes": []
+  },
+  "trigger": {
+    "map": "verdict-room",
+    "objectId": "intent-panel"
+  },
+  "reward": {
+    "event": "code:intent-solved",
+    "itemId": "clue-intent"
+  },
+  "testIds": {
+    "root": "puzzle-intent",
+    "solveCheck": "intent-complete"
+  },
+  "principle": [
+    "피동 표현은 (1)행위를 당한 대상을 강조, (2)행위 주체를 밝히지 않아 책임을 회피, (3)정보 전달 시 객관적인 느낌을 부여, (4)상대의 체면을 지켜주는 네 가지 의도로 쓰인다.",
+    "책임 회피와 객관화는 둘 다 행위 주체를 감춘다는 점이 비슷하다 — 책임 소재가 쟁점인 상황이면 책임 회피, 단순 정보 전달 상황이면 객관화로 읽는다.",
+    "피동문은 능동문의 목적어를 주어 자리로 올려 그 대상에 시선을 쏠리게 한다 — 다만 이 구조 자체는 네 의도 모두에 공통이니, '시선이 쏠렸다'는 사실만으로 강조라고 단정하지 말고 상황 맥락(책임 소재인지 배려인지)까지 봐야 한다."
+  ],
+  "hints": [
+    "능동문으로 바꿔 봐서 뜻이 크게 달라지지 않으면, 그 문장은 애초에 피동이 아닐 수 있다.",
+    "책임 회피와 객관화는 둘 다 주체를 감춘다 — 이 말이 무엇을 전달하려는 상황인지 먼저 봐라.",
+    "\"찹쌀떡이 다 팔렸어\"는 강조, \"화분이 깨졌어요\"는 책임회피다 — 나머지 둘을 마저 맞혀라."
+  ]
+}

@@ -7,7 +7,6 @@ import { maps, FIRST_ROOM } from "./maps";
 import { loadProgress, hasProgress, clearProgress, saveProgress } from "./engine/core/save";
 import { Sfx } from "./engine/audio/sfx";
 import { Ambience } from "./engine/audio/ambience";
-import { initSonicRoomFx } from "./puzzles/silent-node/roomfx";
 import type { GameMap } from "./maps/types";
 import {
   TITLE_SUB,
@@ -252,9 +251,8 @@ function showCharSelect(app: HTMLElement): Promise<"m" | "f"> {
  *
  *  다만 첫 방의 인트로는 프롤로그 대사 **뒤에** 와야 순서가 맞으므로
  *  startPrologue에서 직접 재생한다 (map:enter는 start() 시점 = 튜토리얼보다 앞이다). */
-function registerRoomFx(app: HTMLElement): void {
-  // 청음실 룸 오디오(경보 간섭 음장 + 소음 미터) — 모달 없는 퍼즐 silent-node의 무대장치
-  initSonicRoomFx(app);
+function registerRoomFx(_app: HTMLElement): void {
+  // 아직 방 전용 연출 없음 — 모달 없는 방-전체 퍼즐이 생기면 여기서 초기화한다.
 }
 
 async function startPrologue(app: HTMLElement): Promise<void> {
@@ -266,8 +264,8 @@ async function startPrologue(app: HTMLElement): Promise<void> {
   bus.emit("prologue:done");
 
   await showDialogue("#prologue-tutorial", app);
-  await showDialogue("#prologue-rule", app); // 시험 규칙: 네 자리 열쇠는 네 장치에 나뉘어 있다
-  await showDialogue("#sn-room-intro", app);
+  await showDialogue("#prologue-rule", app); // 규칙: 진위 판별기는 방의 네 장치가 짚어 준 근거로 열린다
+  await showDialogue("#vr-room-intro", app);
 }
 
 /** 이어하기: 프롤로그 생략, 마지막 방에서 재개 */

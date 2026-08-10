@@ -1,0 +1,101 @@
+/* P4 원문 대조표 — 카드 짝맞추기 */
+.qt-root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.qt-sign {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--color-hologram);
+}
+
+.qt-board {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.qt-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.qt-card {
+  border: var(--stroke-outline) solid var(--color-line);
+  border-radius: var(--corner-radius);
+  background: color-mix(in srgb, var(--color-hologram) 8%, transparent);
+  color: var(--color-text);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.12s, box-shadow 0.12s, opacity 0.2s;
+}
+
+.qt-card:disabled {
+  cursor: default;
+}
+
+.qt-case {
+  text-align: left;
+  padding: 0.5rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.qt-case-orig,
+.qt-case-art {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.qt-case-orig {
+  color: color-mix(in srgb, var(--color-text) 75%, transparent);
+}
+
+.qt-case-art {
+  color: var(--color-text);
+}
+
+.qt-case.selected {
+  border-color: var(--color-hologram);
+  box-shadow: 0 0 var(--glow-blur) color-mix(in srgb, var(--color-hologram) 55%, transparent);
+}
+
+.qt-tag {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.5rem 0.7rem;
+  text-align: center;
+}
+
+.qt-card.locked {
+  border-color: var(--color-success);
+  background: color-mix(in srgb, var(--color-success) 16%, transparent);
+  opacity: 0.75;
+}
+
+.qt-card.wrong {
+  animation: qt-shake 0.35s ease-in-out;
+  border-color: var(--color-danger);
+}
+
+@keyframes qt-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.qt-done {
+  border: var(--stroke-outline) solid var(--color-success);
+  border-radius: var(--corner-radius);
+  background: color-mix(in srgb, var(--color-success) 14%, transparent);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  padding: 0.5rem 0.7rem;
+  text-align: center;
+}
