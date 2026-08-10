@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="64" viewBox="0 0 72 64">
+  <!-- 퍼즐 장치 마커 — 접미사 대조표·게시판 캡처·의도 분류표·원문 대조표 공용.
+       바닥에 놓인 작은 단말기. 패널 몸체 + 화면 + 발광 외곽선(glow-outline 어휘). -->
+  <g filter="url(#glow-outline)">
+    <rect x="8" y="16" width="56" height="36" rx="{{corner-radius}}"
+          fill="{{color.tile-a}}" stroke="{{color.hologram}}" stroke-width="{{stroke.outline}}" />
+  </g>
+  <rect x="14" y="22" width="44" height="18" rx="{{corner-radius}}" fill="{{color.bg-deep}}" />
+  <rect x="18" y="26" width="30" height="3" fill="{{color.hologram}}" opacity="0.9" />
+  <rect x="18" y="32" width="20" height="3" fill="{{color.hologram}}" opacity="0.6" />
+  <circle cx="52" cy="46" r="3" fill="{{color.success}}" />
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="84" viewBox="0 0 96 84">
+  <!-- 최종 콘솔(진위 판별기) 마커 — 일반 장치보다 크고, 코너 브래킷(holo-frame 어휘)으로
+       "이곳이 다르다"를 알린다. 아이템 게이트가 열리기 전/후 색만 바뀌도록 room3-overview식
+       패턴 대신 신규 방은 단일 스프라이트로 시작(개폐 연출은 이후 반복). -->
+  <g filter="url(#glow-outline)">
+    <rect x="12" y="20" width="72" height="48" rx="{{corner-radius}}"
+          fill="{{color.console-body}}" stroke="{{color.hologram}}" stroke-width="{{stroke.outline}}" />
+  </g>
+  <rect x="20" y="28" width="56" height="26" rx="{{corner-radius}}" fill="{{color.bg-deep}}" />
+  <rect x="26" y="34" width="40" height="4" fill="{{color.hologram}}" opacity="0.9" />
+  <rect x="26" y="42" width="28" height="4" fill="{{color.hologram}}" opacity="0.6" />
+  <!-- 코너 브래킷 -->
+  <g fill="none" stroke="{{color.hologram}}" stroke-width="{{stroke.outline}}">
+    <path d="M 4 12 L 4 4 L 16 4" />
+    <path d="M 80 4 L 92 4 L 92 12" />
+    <path d="M 92 72 L 92 80 L 80 80" />
+    <path d="M 16 80 L 4 80 L 4 72" />
+  </g>
+</svg>
