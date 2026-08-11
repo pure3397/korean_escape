@@ -24,7 +24,7 @@ function pick(page: Page, cardId: string, guessFake: boolean): Promise<void> {
 }
 
 async function solveSuffix(page: Page): Promise<void> {
-  await openStation(page, false, 6, 4, "puzzle-suffix");
+  await openStation(page, false, 2, 1.5, "puzzle-suffix");
   for (const { active, passive } of SUFFIX_PAIRS) {
     await page.evaluate(
       ([a, p]) => (window as never as { __qeSuffixPick: (a: string, p: string) => void }).__qeSuffixPick(a, p),
@@ -37,7 +37,7 @@ async function solveSuffix(page: Page): Promise<void> {
 }
 
 async function solveDouble(page: Page): Promise<void> {
-  await openStation(page, false, 10, 6, "puzzle-double");
+  await openStation(page, false, 5.5, 1.5, "puzzle-double");
   for (const l of DOUBLE_LINES.filter((l) => l.erroneous)) {
     await page.evaluate(
       (id) => (window as never as { __qeDoublePick: (id: string) => void }).__qeDoublePick(id),
@@ -50,7 +50,7 @@ async function solveDouble(page: Page): Promise<void> {
 }
 
 async function solveIntent(page: Page): Promise<void> {
-  await openStation(page, false, 6, 10, "puzzle-intent");
+  await openStation(page, false, 1.5, 6.5, "puzzle-intent");
   for (const { id, tag } of INTENT_PAIRS) {
     await page.evaluate(
       ([s, t]) => (window as never as { __qeIntentPick: (s: string, t: string) => void }).__qeIntentPick(s, t),
@@ -63,7 +63,7 @@ async function solveIntent(page: Page): Promise<void> {
 }
 
 async function solveQuote(page: Page): Promise<void> {
-  await openStation(page, false, 10, 10, "puzzle-quote");
+  await openStation(page, false, 1.5, 4, "puzzle-quote");
   for (const c of QUOTE_CASES) {
     await page.evaluate(
       ([id, tag]) => (window as never as { __qeQuotePick: (id: string, tag: string) => void }).__qeQuotePick(id, tag),
@@ -99,7 +99,7 @@ test("제보 6건 중 정확히 3건이 가짜이고, 각 신호(이중피동/�
 
 test("아이템 게이트 — 증표 넷을 모으기 전에는 콘솔이 반응하지 않는다", async ({ page }) => {
   await enterVerdictRoom(page);
-  await moveTo(page, false, 13, 13, 0.4);
+  await moveTo(page, false, 7.5, 4.5, 0.4);
   await interact(page, false);
   const dialogue = page.getByTestId("dialogue-box");
   await expect(dialogue).toBeVisible(); // #vr-console-locked-items
@@ -122,7 +122,7 @@ test("증표 넷을 모으고 여섯 제보를 전부 판별하면 door:verdict-
     await expect(page.getByTestId(id)).toBeVisible();
   }
 
-  await openStation(page, false, 13, 13, "puzzle-verdict");
+  await openStation(page, false, 7.5, 4.5, "puzzle-verdict");
 
   // 오답부터 하나 시도 — 흔들림만 있고 잠기지 않아야 한다
   const firstCard = CARDS[0];

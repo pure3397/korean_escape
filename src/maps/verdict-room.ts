@@ -6,31 +6,46 @@
  * 모아야(gate.items) 열리고, 콘솔 해결이 exit-door의 door:verdict-open을
  * 발화한다.
  *
- * 배경 그림은 아직 없지만, 실플레이 피드백("장치를 눈으로 못 찾겠다")을 받아
- * 퍼즐 장치 5곳에 최소 마커 스프라이트를 얹었다(device-marker 4곳 공용 +
- * verdict-console 전용 console-marker, /add-asset로 제작). 방 배경 자체는
- * 여전히 비어 있다 — `/gen-image-asset`으로 다음에 채울 것.
+ * 배경은 사용자가 별도 이미지 생성 도구로 받아온 프리렌더 일러스트
+ * (assets-src/gen-src/room-verdict.src.png → void-fill 후 assets-src/rooms/
+ * room-verdict.png). background가 있으면 엔진이 타일·벽·데코 렌더를 통째로
+ * 대체한다 — decor/wallDecor는 안 쓴다.
  *
- * cols/rows 16은 임시값이다. 배경 아트가 생기면
- * `node scripts/measure-room.mjs assets-src/gen-src/<파일>.src.png 16` 식으로 재캘리브레이션.
+ * N=9 캘리브레이션 경위(2026-08-11): scripts/measure-room.mjs의 실루엣 검출은
+ * 이 이미지에서 신뢰할 수 없었다 — 케이블·신문 더미 같은 소품이 벽 실루엣보다
+ * 바깥으로 삐져나와 서/동 꼭짓점을 오검출했고, 얇은 모서리 팁은 3px 인셋
+ * 보정(물리 예제 전용 하드코딩)에 걸려 아예 못 잡혔다. N=16으로 계산한
+ * 값은 배경 그림이 격자 북쪽 절반을 채우지 못했다 — ?grid 디버그가 그리는
+ * 배경 이미지 경계 사각형(초록 테두리)을 격자 다이아몬드와 맨눈으로 맞춰
+ * scale/scaleY/offsetX/offsetY를 실측했다. 서·동 꼭짓점(x=31/1226, y=322)은
+ * 신뢰할 수 있었고, scaleY·offsetY만 스크린샷 비교로 조정(0.326→0.55,
+ * 151→-13)해서 배경 경계가 격자와 거의 정확히 겹치는 지점을 찾았다.
  */
 import type { GameMap } from "./types";
 
 export const verdictRoom: GameMap = {
   id: "verdict-room",
-  cols: 16,
-  rows: 16,
-  spawn: [3, 3],
+  cols: 9,
+  rows: 9,
+  spawn: [4, 2],
+  background: {
+    sprite: "room-verdict",
+    scale: 0.964,
+    scaleY: 0.55,
+    offsetX: -606,
+    offsetY: -13,
+  },
   blocks: [
-    { x0: -1, y0: -1, x1: 0.9, y1: 17 }, // 서쪽 벽 띠
-    { x0: -1, y0: -1, x1: 17, y1: 0.9 }, // 북쪽 벽 띠
+    { x0: -1, y0: -1, x1: 0.9, y1: 10 }, // 서쪽 벽 띠
+    { x0: -1, y0: -1, x1: 10, y1: 0.9 }, // 북쪽 벽 띠
   ],
   objects: [
     {
+      // 벽 게시판(코르크보드) 앞 — 북쪽 벽 중앙
       id: "suffix-board",
       name: "게시판 — 접미사 대조표",
       sprite: "device-marker",
-      tile: [6, 4],
+      tile: [2, 1.5],
       range: 1.6,
       grounded: true,
       pad: 1.1,
@@ -38,10 +53,11 @@ export const verdictRoom: GameMap = {
       interactAnchor: "#sys-console-locked",
     },
     {
+      // 동쪽 서버 유닛 선반 앞
       id: "sns-capture",
       name: "모니터 — 게시판 캡처",
       sprite: "device-marker",
-      tile: [10, 6],
+      tile: [5.5, 1.5],
       range: 1.6,
       grounded: true,
       pad: 1.1,
@@ -49,10 +65,11 @@ export const verdictRoom: GameMap = {
       interactAnchor: "#sys-console-locked",
     },
     {
+      // 서쪽 서버랙 앞
       id: "intent-panel",
       name: "패널 — 의도 분류표",
       sprite: "device-marker",
-      tile: [6, 10],
+      tile: [1.5, 6.5],
       range: 1.6,
       grounded: true,
       pad: 1.1,
@@ -60,10 +77,11 @@ export const verdictRoom: GameMap = {
       interactAnchor: "#sys-console-locked",
     },
     {
+      // 책상+모니터 클러스터 앞
       id: "quote-desk",
       name: "책상 — 원문 대조표",
       sprite: "device-marker",
-      tile: [10, 10],
+      tile: [1.5, 4],
       range: 1.6,
       grounded: true,
       pad: 1.1,
@@ -71,10 +89,11 @@ export const verdictRoom: GameMap = {
       interactAnchor: "#sys-console-locked",
     },
     {
+      // 동쪽 박스 더미 옆 — 방의 나머지 장치와 확실히 구분되는 자리
       id: "verdict-console",
       name: "진위 판별기",
       sprite: "console-marker",
-      tile: [13, 13],
+      tile: [7.5, 4.5],
       range: 1.6,
       grounded: true,
       pad: 1.3,

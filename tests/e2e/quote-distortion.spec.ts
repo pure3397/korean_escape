@@ -42,7 +42,7 @@ test("사례 5장과 태그 5개가 정확히 1:1 대응한다 — 순수 함수
 test("다섯 판정을 전부 맞히면 증표를 얻고 퍼즐이 닫힌다", async ({ page }) => {
   const isMobile = test.info().project.name === "mobile";
   await enterVerdictRoom(page);
-  await openStation(page, isMobile, 10, 10, "puzzle-quote");
+  await openStation(page, isMobile, 1.5, 4, "puzzle-quote");
 
   // 엉뚱한 짝부터 하나 시도 — 오답 흔들림만 있고 잠기지 않아야 한다
   const wrongTag = TAG_ORDER.find((t) => !isCorrectQuoteTag(CASES[0].id, t))!;

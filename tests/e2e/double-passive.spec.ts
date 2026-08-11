@@ -45,7 +45,7 @@ test("이중 피동 3건을 전부 교정하면 증표를 얻고 퍼즐이 닫�
 }) => {
   const isMobile = test.info().project.name === "mobile";
   await enterVerdictRoom(page);
-  await openStation(page, isMobile, 10, 6, "puzzle-double");
+  await openStation(page, isMobile, 5.5, 1.5, "puzzle-double");
 
   // 정상 표현(예외 포함)을 먼저 눌러 봐도 아무 것도 고쳐지지 않는다
   const normalIds = LINES.filter((l) => !l.erroneous).map((l) => l.id);

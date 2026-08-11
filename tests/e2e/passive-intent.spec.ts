@@ -51,7 +51,7 @@ test("정답 4쌍은 서로 유일하게 대응하고, 능동문 미끼 4개는 
 test("네 가지 의도를 전부 맞히면 증표를 얻고 퍼즐이 닫힌다", async ({ page }) => {
   const isMobile = test.info().project.name === "mobile";
   await enterVerdictRoom(page);
-  await openStation(page, isMobile, 6, 10, "puzzle-intent");
+  await openStation(page, isMobile, 1.5, 6.5, "puzzle-intent");
 
   // 능동문 미끼부터 하나 시도 — 오답 흔들림만 있고 잠기지 않아야 한다
   await pick(page, DECOYS[0].id, PAIRS[0].tag);

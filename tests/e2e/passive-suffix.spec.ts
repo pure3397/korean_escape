@@ -50,7 +50,7 @@ test("정답 8쌍은 서로 유일하게 대응하고, 함정 4장은 어느 능
 test("여덟 쌍을 전부 맞히면 증표를 얻고 퍼즐이 닫힌다", async ({ page }) => {
   const isMobile = test.info().project.name === "mobile";
   await enterVerdictRoom(page);
-  await openStation(page, isMobile, 6, 4, "puzzle-suffix");
+  await openStation(page, isMobile, 2, 1.5, "puzzle-suffix");
 
   // 함정부터 하나 시도 — 오답 흔들림만 있고 잠기지 않아야 한다
   await pick(page, PAIRS[0].active, DECOYS[0]);
