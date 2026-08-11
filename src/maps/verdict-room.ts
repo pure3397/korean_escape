@@ -41,50 +41,49 @@ export const verdictRoom: GameMap = {
   ],
   objects: [
     {
-      // 벽 게시판(코르크보드) 앞 — 북쪽 벽 중앙
+      // 벽 게시판(코르크보드) 앞 — 북쪽 벽 중앙. 실제 코르크보드 사진 사용,
+      // 벽걸이 성격이라 grounded/pad 없이 아이콘처럼 뜬다.
       id: "suffix-board",
       name: "게시판 — 접미사 대조표",
-      sprite: "device-marker",
+      sprite: "corkboard-notes",
       tile: [2, 1.5],
       range: 1.6,
-      grounded: true,
-      pad: 1.1,
       puzzleId: "passive-suffix",
       interactAnchor: "#sys-console-locked",
     },
     {
-      // 동쪽 서버 유닛 선반 앞
+      // 동쪽 서버 유닛 선반 앞 — 실제 구형 모니터 더미 사진
       id: "sns-capture",
       name: "모니터 — 게시판 캡처",
-      sprite: "device-marker",
+      sprite: "crt-monitor-stack",
       tile: [5.5, 1.5],
       range: 1.6,
       grounded: true,
-      pad: 1.1,
+      pad: 1.2,
       puzzleId: "double-passive",
       interactAnchor: "#sys-console-locked",
     },
     {
-      // 서쪽 서버랙 앞
+      // 서쪽 서버랙 앞 — 실제 서버랙 사진
       id: "intent-panel",
       name: "패널 — 의도 분류표",
-      sprite: "device-marker",
+      sprite: "server-rack",
       tile: [1.5, 6.5],
       range: 1.6,
       grounded: true,
-      pad: 1.1,
+      pad: 0.8,
       puzzleId: "passive-intent",
       interactAnchor: "#sys-console-locked",
     },
     {
-      // 책상+모니터 클러스터 앞
+      // 책상+모니터 클러스터 앞 — 실제 책상 사진
       id: "quote-desk",
       name: "책상 — 원문 대조표",
-      sprite: "device-marker",
+      sprite: "cluttered-desk",
       tile: [1.5, 4],
       range: 1.6,
       grounded: true,
-      pad: 1.1,
+      pad: 1.2,
       puzzleId: "quote-distortion",
       interactAnchor: "#sys-console-locked",
     },
