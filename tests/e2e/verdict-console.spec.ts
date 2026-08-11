@@ -50,7 +50,7 @@ async function solveDouble(page: Page): Promise<void> {
 }
 
 async function solveIntent(page: Page): Promise<void> {
-  await openStation(page, false, 1.5, 6.5, "puzzle-intent");
+  await openStation(page, false, 4.3, 6.6, "puzzle-intent");
   for (const { id, tag } of INTENT_PAIRS) {
     await page.evaluate(
       ([s, t]) => (window as never as { __qeIntentPick: (s: string, t: string) => void }).__qeIntentPick(s, t),

@@ -41,49 +41,57 @@ export const verdictRoom: GameMap = {
   ],
   objects: [
     {
-      // 벽 게시판(코르크보드) 앞 — 북쪽 벽 중앙. 실제 코르크보드 사진 사용,
-      // 벽걸이 성격이라 grounded/pad 없이 아이콘처럼 뜬다.
+      // 벽 게시판(코르크보드) 앞 — 북쪽 벽 중앙. 실제 소품 사진은 배경 그림
+      // 속 같은 가구와 픽셀 단위로 안 맞아 따로 노는 느낌이 나서(2026-08-11
+      // 실플레이 피드백), 추상 글로우 마커로 되돌렸다 — 배경은 배경대로 두고
+      // "여기 상호작용 가능"만 깔끔하게 신호한다.
       id: "suffix-board",
       name: "게시판 — 접미사 대조표",
-      sprite: "corkboard-notes",
+      sprite: "device-marker",
       tile: [2, 1.5],
       range: 1.6,
+      grounded: true,
+      pad: 1.1,
       puzzleId: "passive-suffix",
       interactAnchor: "#sys-console-locked",
     },
     {
-      // 동쪽 서버 유닛 선반 앞 — 실제 구형 모니터 더미 사진
       id: "sns-capture",
       name: "모니터 — 게시판 캡처",
-      sprite: "crt-monitor-stack",
+      sprite: "device-marker",
       tile: [5.5, 1.5],
       range: 1.6,
       grounded: true,
-      pad: 1.2,
+      pad: 1.1,
       puzzleId: "double-passive",
       interactAnchor: "#sys-console-locked",
     },
     {
-      // 서쪽 서버랙 앞 — 실제 서버랙 사진
+      // 2026-08-11: 원래 [1.5, 6.5]였으나 출구(exit-door, tile [0.8, 8])와
+      // 1.66타일밖에 안 떨어져 있었다 — 둘 다 range 1.6이라 상호작용 범위가
+      // 서로 겹쳤다. check-layout.mjs는 threshold 0.4로만 검산해 못 잡았지만,
+      // 실제 e2e는 문을 향한 moveTo가 threshold 1.2(문이 벽 안에 박혀 있어
+      // 느슨하게 잡음)를 쓰므로 정지 지점이 흔들려 이따금 이 패널이 선택돼
+      // 방탈출 테스트가 데스크톱에서 재현성 있게 실패했다(trace로 확인:
+      // 엔딩 대신 puzzle-intent가 다시 뜸). 문에서 확실히 먼 자리로 옮겼다.
       id: "intent-panel",
       name: "패널 — 의도 분류표",
-      sprite: "server-rack",
-      tile: [1.5, 6.5],
+      sprite: "device-marker",
+      tile: [4.3, 6.6],
       range: 1.6,
       grounded: true,
-      pad: 0.8,
+      pad: 1.1,
       puzzleId: "passive-intent",
       interactAnchor: "#sys-console-locked",
     },
     {
-      // 책상+모니터 클러스터 앞 — 실제 책상 사진
       id: "quote-desk",
       name: "책상 — 원문 대조표",
-      sprite: "cluttered-desk",
+      sprite: "device-marker",
       tile: [1.5, 4],
       range: 1.6,
       grounded: true,
-      pad: 1.2,
+      pad: 1.1,
       puzzleId: "quote-distortion",
       interactAnchor: "#sys-console-locked",
     },
