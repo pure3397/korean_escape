@@ -108,10 +108,18 @@ export const verdictRoom: GameMap = {
       interactAnchor: "#sys-console-locked",
     },
     {
+      // 2026-08-11: 실플레이 피드백("출구가 어딘지 안 보여서 한참 찾았어") —
+      // 스프라이트가 없어 배경 그림 속 문에만 의존했다. exit-marker를 달았다.
+      // Game.ts가 isDoorLocked에 따라 자동으로 흐리게/또렷하게 그려주므로
+      // (잠김 alpha 0.4 → door:verdict-open 발화 후 1) 콘솔을 풀면 저절로
+      // 화살표가 밝아진다 — 별도 상태 분기 없이 기존 렌더 경로 재사용.
       id: "exit-door",
       name: "판독실 — 출구",
+      sprite: "exit-marker",
       tile: [0.8, 8],
       range: 1.6,
+      grounded: true,
+      pad: 1.2,
       interactAnchor: "#sys-door-locked",
       door: { requiresEvent: "door:verdict-open", ending: true },
     },
